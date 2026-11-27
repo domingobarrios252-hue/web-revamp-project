@@ -1092,7 +1092,7 @@ function PiecesPanel({ special, onBack }: { special: Special; onBack: () => void
                 onChange={(blocks) => setForm((f) => ({ ...f, content_blocks: blocks }))}
                 nameHint={form.slug || form.title}
                 title={form.title}
-                allowedTypes={["text", "heading", "image", "imageText", "gallery", "quote", "video", "button", "list", "divider"]}
+                allowedTypes={["text", "heading", "image", "imageText", "gallery", "quote", "video", "button", "list", "divider", "heyzine"]}
               />
             </Field>
 

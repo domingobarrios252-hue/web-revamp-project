@@ -3,6 +3,7 @@ import type { NewsBlock } from "@/lib/newsBlocks";
 import { renderMarkdown } from "@/lib/markdown";
 import { Lightbox } from "@/components/site/Lightbox";
 import { NewsVideoPlayer } from "@/components/site/NewsVideoPlayer";
+import { HeyzineEmbed } from "@/components/site/HeyzineEmbed";
 
 type Props = {
   blocks: NewsBlock[];
@@ -200,6 +201,9 @@ export function NewsContentBlocks({ blocks, title }: Props) {
               </div>
             );
           }
+
+          case "heyzine":
+            return <HeyzineEmbed key={block.id} url={block.url} title={block.title || title} caption={block.caption} />;
         }
       })}
 

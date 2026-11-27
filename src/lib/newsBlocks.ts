@@ -1,3 +1,4 @@
+import { parseHeyzineEmbed } from "@/lib/heyzineEmbed";
 // Sistema de bloques de contenido para noticias.
 // Las noticias antiguas (sin bloques) siguen funcionando con `content` + `gallery`.
 
@@ -34,7 +35,8 @@ export type NewsBlock =
       text: string;
       position?: "left" | "right";
     }
-  | { id: string; type: "button"; label: string; url: string };
+  | { id: string; type: "button"; label: string; url: string }
+  | { id: string; type: "heyzine"; url: string; title?: string; caption?: string };
 
 export type NewsBlockType = NewsBlock["type"];
 
@@ -49,6 +51,7 @@ export const BLOCK_LABELS: Record<NewsBlockType, string> = {
   divider: "Separador",
   imageText: "Imagen + texto",
   button: "Botón / enlace",
+  heyzine: "Revista digital (Heyzine)",
 };
 
 export function newBlockId(): string {
@@ -80,6 +83,8 @@ export function createBlock(type: NewsBlockType): NewsBlock {
       return { id, type: "imageText", url: "", alt: "", text: "", position: "left" };
     case "button":
       return { id, type: "button", label: "", url: "" };
+    case "heyzine":
+      return { id, type: "heyzine", url: "", title: "", caption: "" };
   }
 }
 
@@ -196,6 +201,9 @@ export function parseBlocks(raw: unknown): NewsBlock[] {
       case "button":
         out.push({ id, type, label: str(b.label), url: str(b.url) });
         break;
+      case "heyzine":
+        out.push({ id, type, url: parseHeyzineEmbed(str(b.url)) ?? "", title: str(b.title), caption: str(b.caption) });
+        break;
     }
   }
   return out;
@@ -223,6 +231,8 @@ export function cleanBlocks(blocks: NewsBlock[]): NewsBlock[] {
         return b.url.trim().length > 0 || b.text.trim().length > 0;
       case "button":
         return b.url.trim().length > 0 && b.label.trim().length > 0;
+      case "heyzine":
+        return parseHeyzineEmbed(b.url) !== null;
     }
   }).map((b) => (b.type === "list" ? { ...b, items: b.items.filter((x) => x.trim()) } : b));
 }
@@ -302,6 +312,10 @@ export function validateBlocks(blocks: NewsBlock[]): BlockIssue[] {
       case "button":
         if (!b.label.trim()) push(i, b.type, "error", "Falta el texto del botón.");
         if (!/^(https?:\/\/|\/)/.test(b.url.trim())) push(i, b.type, "error", "El enlace debe empezar por https:// o /.");
+        break;
+      case "heyzine":
+        if (!parseHeyzineEmbed(b.url)) push(i, b.type, "error", "Código no válido: pega el iframe o enlace https de heyzine.com.");
+        if (!b.title?.trim()) push(i, b.type, "warning", "Sin título de la revista (recomendado para accesibilidad).");
         break;
     }
   });

@@ -31,6 +31,8 @@ const cspReportOnly = [
     'https://live.speedskate.tv',
     'https://*.worldskateeurope.org',
     'https://challenges.cloudflare.com',
+    'https://heyzine.com',
+    'https://*.heyzine.com',
   ].join(' '),
   "worker-src 'self' blob:",
   "base-uri 'self'",

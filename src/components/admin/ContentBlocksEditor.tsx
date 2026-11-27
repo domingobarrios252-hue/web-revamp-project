@@ -19,7 +19,9 @@ import {
   Upload,
   Columns2,
   Link2,
+  BookOpen,
 } from "lucide-react";
+import { parseHeyzineEmbed } from "@/lib/heyzineEmbed";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ImageUploadField } from "@/components/admin/ImageUploadField";
@@ -49,6 +51,7 @@ const TYPE_ICONS: Record<NewsBlockType, React.ComponentType<{ className?: string
   divider: Minus,
   imageText: Columns2,
   button: Link2,
+  heyzine: BookOpen,
 };
 
 const TYPE_ORDER: NewsBlockType[] = [
@@ -60,6 +63,7 @@ const TYPE_ORDER: NewsBlockType[] = [
   "quote",
   "list",
   "divider",
+  "heyzine",
 ];
 
 async function uploadImage(file: File, nameHint?: string): Promise<string | null> {
@@ -628,5 +632,29 @@ function BlockFields({
           />
         </div>
       );
+
+    case "heyzine": {
+      const valid = parseHeyzineEmbed(block.url);
+      return (
+        <div className="space-y-2">
+          <textarea
+            value={block.url}
+            onChange={(e) => onPatch({ url: e.target.value })}
+            onBlur={(e) => { const v = parseHeyzineEmbed(e.target.value); if (v) onPatch({ url: v }); }}
+            rows={3}
+            placeholder='Pega el código <iframe src="https://heyzine.com/flip-book/…"> o el enlace de Heyzine'
+            className={inputCls + " font-mono text-xs"}
+          />
+          {block.url.trim() && (
+            <p className={"text-xs " + (valid ? "text-gold" : "text-destructive")}>
+              {valid ? "Código válido de Heyzine." : "Solo se admiten enlaces https de heyzine.com."}
+            </p>
+          )}
+          <input value={block.title ?? ""} onChange={(e) => onPatch({ title: e.target.value })} placeholder="Título de la revista" className={inputCls} />
+          <input value={block.caption ?? ""} onChange={(e) => onPatch({ caption: e.target.value })} placeholder="Pie opcional" className={inputCls} />
+          <p className="text-[11px] text-muted-foreground">Elige su posición con «Insertar aquí» o las flechas de subir/bajar.</p>
+        </div>
+      );
+    }
   }
 }

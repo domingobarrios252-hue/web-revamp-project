@@ -48,3 +48,5 @@
 - [x] Informe final (sin publicar)
 - [ ] Pendiente: revisión visual del usuario en Admin (MFA) y autorización para publicar
 - [ ] Fase 1 (bandeja de propuestas): NO iniciar sin autorización
+- [x] Desactivar crons ASU26/VeloPro, informe ahorro
+- [x] Bloque Heyzine (iframe) en editor de noticias
