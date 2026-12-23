@@ -17,9 +17,9 @@ export default function PdfViewer({ document: item, locale, onClose, privatePrev
       const blob = await response.blob(); objectUrl = URL.createObjectURL(blob); if (cancelled) return; setBlobUrl(objectUrl);
       const library = await import('pdfjs-dist'); library.GlobalWorkerOptions.workerSrc = workerUrl;
       loaded = await library.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), enableXfa: false }).promise;
-      if (cancelled) { await loaded.destroy(); return; } setPdf(loaded);
+      if (cancelled) { await loaded.loadingTask.destroy(); return; } setPdf(loaded);
     })().catch(() => { if (!cancelled) { setError(true); setLoading(false); } });
-    return () => { cancelled = true; controller.abort(); if (objectUrl) URL.revokeObjectURL(objectUrl); void loaded?.destroy(); };
+    return () => { cancelled = true; controller.abort(); if (objectUrl) URL.revokeObjectURL(objectUrl); void loaded?.loadingTask.destroy(); };
   }, [href, privatePreview]);
   useEffect(() => {
     if (!pdf || !canvas.current) return; let cancelled = false; let task: { cancel: () => void; promise: Promise<void> } | undefined;
