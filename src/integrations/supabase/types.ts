@@ -2708,6 +2708,89 @@ export type Database = {
           },
         ]
       }
+      news_document_files: {
+        Row: {
+          created_at: string
+          file_name: string
+          id: string
+          owner_id: string
+          sha256: string | null
+          size_bytes: number
+          state: string
+          storage_path: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          file_name: string
+          id?: string
+          owner_id: string
+          sha256?: string | null
+          size_bytes?: number
+          state?: string
+          storage_path: string
+        }
+        Update: {
+          created_at?: string
+          file_name?: string
+          id?: string
+          owner_id?: string
+          sha256?: string | null
+          size_bytes?: number
+          state?: string
+          storage_path?: string
+        }
+        Relationships: []
+      }
+      news_documents: {
+        Row: {
+          created_at: string
+          description: string
+          file_id: string
+          id: string
+          news_id: string
+          size_bytes: number
+          sort_order: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          file_id: string
+          id?: string
+          news_id: string
+          size_bytes: number
+          sort_order?: number
+          title: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          file_id?: string
+          id?: string
+          news_id?: string
+          size_bytes?: number
+          sort_order?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "news_documents_file_id_fkey"
+            columns: ["file_id"]
+            isOneToOne: false
+            referencedRelation: "news_document_files"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "news_documents_news_id_fkey"
+            columns: ["news_id"]
+            isOneToOne: false
+            referencedRelation: "news"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       news_federations: {
         Row: {
           created_at: string
@@ -5133,6 +5216,7 @@ export type Database = {
         Args: { _country: string; _user_id: string }
         Returns: boolean
       }
+      can_edit_news_documents: { Args: { _news: string }; Returns: boolean }
       can_manage_section: {
         Args: { _action: string; _section: string }
         Returns: boolean
@@ -5154,7 +5238,29 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      edit_news_document_metadata: {
+        Args: {
+          _description: string
+          _document: string
+          _news: string
+          _order: number
+          _title: string
+        }
+        Returns: undefined
+      }
       editor_country_code: { Args: { _user_id: string }; Returns: string }
+      finish_news_document: {
+        Args: {
+          _actor: string
+          _file: string
+          _hash: string
+          _news: string
+          _replace?: string
+          _size: number
+          _title: string
+        }
+        Returns: string
+      }
       has_assigned_section: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {
@@ -5181,6 +5287,10 @@ export type Database = {
       }
       mfa_satisfied: { Args: Record<PropertyKey, never>; Returns: boolean }
       mfa_strict: { Args: Record<PropertyKey, never>; Returns: boolean }
+      news_document_actor_can_edit: {
+        Args: { _actor: string; _news: string }
+        Returns: boolean
+      }
       purge_expired_community_submissions: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -5197,6 +5307,10 @@ export type Database = {
       register_news_view: {
         Args: { _news_id: string; _visitor_hash: string }
         Returns: number
+      }
+      remove_news_document: {
+        Args: { _actor: string; _document: string; _news: string }
+        Returns: undefined
       }
       results_priority_map: {
         Args: { _event: string }

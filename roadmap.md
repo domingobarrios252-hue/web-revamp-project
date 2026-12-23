@@ -50,3 +50,8 @@
 - [ ] Fase 1 (bandeja de propuestas): NO iniciar sin autorización
 - [x] Desactivar crons ASU26/VeloPro, informe ahorro
 - [x] Bloque Heyzine (iframe) en editor de noticias
+
+## Documentos PDF de noticias
+- [ ] Almacenamiento privado y permisos equivalentes a noticias
+- [ ] Editor general y territorial, visor y descargas ES/EN
+- [ ] Pruebas de validación, seguridad y visualización; informe sin publicación

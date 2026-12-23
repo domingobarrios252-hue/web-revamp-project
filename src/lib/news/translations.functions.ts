@@ -180,7 +180,7 @@ export const translateNews = createServerFn({ method: "POST" })
       subtitle: ai.subtitle || null,
       excerpt: ai.excerpt || null,
       content: ai.content || null,
-      content_blocks: translatedBlocks as unknown as Json,
+      content_blocks: translatedBlocks as unknown as NonNullable<Json>,
       seo_title: ai.seo_title || null,
       seo_description: ai.seo_description || null,
       status: nextStatus,

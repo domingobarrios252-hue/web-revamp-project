@@ -147,6 +147,7 @@ import { Route as SalonDeLaFamaIndexRouteImport } from './routes/salon-de-la-fam
 import { Route as SalonDeLaFamaSlugRouteImport } from './routes/salon-de-la-fama.$slug'
 import { Route as SobreSlugRouteImport } from './routes/sobre.$slug'
 import { Route as UsaIndexRouteImport } from './routes/usa.index'
+import { Route as ApiNewsDocumentsIdRouteImport } from './routes/api.news-documents.$id'
 import { Route as ApiOgPremiosMvpDotsvgRouteImport } from './routes/api.og.premios-mvp[.]svg'
 import { Route as ApiPublicCspReportRouteImport } from './routes/api.public.csp-report'
 import { Route as EnEventsIndexRouteImport } from './routes/en.events.index'
@@ -917,6 +918,11 @@ const UsaIndexRoute = UsaIndexRouteImport.update({
   path: '/',
   getParentRoute: () => UsaRoute,
 } as any)
+const ApiNewsDocumentsIdRoute = ApiNewsDocumentsIdRouteImport.update({
+  id: '/api/news-documents/$id',
+  path: '/api/news-documents/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiOgPremiosMvpDotsvgRoute = ApiOgPremiosMvpDotsvgRouteImport.update({
   id: '/api/og/premios-mvp.svg',
   path: '/api/og/premios-mvp.svg',
@@ -1418,6 +1424,7 @@ export interface FileRoutesByFullPath {
   '/rollerzone-tv/': typeof RollerzoneTvIndexRoute
   '/salon-de-la-fama/': typeof SalonDeLaFamaIndexRoute
   '/usa/': typeof UsaIndexRoute
+  '/api/news-documents/$id': typeof ApiNewsDocumentsIdRoute
   '/api/og/premios-mvp.svg': typeof ApiOgPremiosMvpDotsvgRoute
   '/api/public/csp-report': typeof ApiPublicCspReportRoute
   '/en/events/$slug': typeof EnEventsSlugRoute
@@ -1618,6 +1625,7 @@ export interface FileRoutesByTo {
   '/rollerzone-tv': typeof RollerzoneTvIndexRoute
   '/salon-de-la-fama': typeof SalonDeLaFamaIndexRoute
   '/usa': typeof UsaIndexRoute
+  '/api/news-documents/$id': typeof ApiNewsDocumentsIdRoute
   '/api/og/premios-mvp.svg': typeof ApiOgPremiosMvpDotsvgRoute
   '/api/public/csp-report': typeof ApiPublicCspReportRoute
   '/en/events/$slug': typeof EnEventsSlugRoute
@@ -1822,6 +1830,7 @@ export interface FileRoutesById {
   '/rollerzone-tv/': typeof RollerzoneTvIndexRoute
   '/salon-de-la-fama/': typeof SalonDeLaFamaIndexRoute
   '/usa/': typeof UsaIndexRoute
+  '/api/news-documents/$id': typeof ApiNewsDocumentsIdRoute
   '/api/og/premios-mvp.svg': typeof ApiOgPremiosMvpDotsvgRoute
   '/api/public/csp-report': typeof ApiPublicCspReportRoute
   '/en/events/$slug': typeof EnEventsSlugRoute
@@ -2033,6 +2042,7 @@ export interface FileRouteTypes {
     | '/rollerzone-tv/'
     | '/salon-de-la-fama/'
     | '/usa/'
+    | '/api/news-documents/$id'
     | '/api/og/premios-mvp.svg'
     | '/api/public/csp-report'
     | '/en/events/$slug'
@@ -2233,6 +2243,7 @@ export interface FileRouteTypes {
     | '/rollerzone-tv'
     | '/salon-de-la-fama'
     | '/usa'
+    | '/api/news-documents/$id'
     | '/api/og/premios-mvp.svg'
     | '/api/public/csp-report'
     | '/en/events/$slug'
@@ -2436,6 +2447,7 @@ export interface FileRouteTypes {
     | '/rollerzone-tv/'
     | '/salon-de-la-fama/'
     | '/usa/'
+    | '/api/news-documents/$id'
     | '/api/og/premios-mvp.svg'
     | '/api/public/csp-report'
     | '/en/events/$slug'
@@ -2578,6 +2590,7 @@ export interface RootRouteChildren {
   ResultadosIndexRoute: typeof ResultadosIndexRoute
   RollerzoneTvIndexRoute: typeof RollerzoneTvIndexRoute
   SalonDeLaFamaIndexRoute: typeof SalonDeLaFamaIndexRoute
+  ApiNewsDocumentsIdRoute: typeof ApiNewsDocumentsIdRoute
   ApiOgPremiosMvpDotsvgRoute: typeof ApiOgPremiosMvpDotsvgRoute
   ApiPublicCspReportRoute: typeof ApiPublicCspReportRoute
   EnEventsSlugRoute: typeof EnEventsSlugRoute
@@ -3571,6 +3584,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsaIndexRouteImport
       parentRoute: typeof UsaRoute
     }
+    '/api/news-documents/$id': {
+      id: '/api/news-documents/$id'
+      path: '/api/news-documents/$id'
+      fullPath: '/api/news-documents/$id'
+      preLoaderRoute: typeof ApiNewsDocumentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/og/premios-mvp.svg': {
       id: '/api/og/premios-mvp.svg'
       path: '/api/og/premios-mvp.svg'
@@ -4526,6 +4546,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResultadosIndexRoute: ResultadosIndexRoute,
   RollerzoneTvIndexRoute: RollerzoneTvIndexRoute,
   SalonDeLaFamaIndexRoute: SalonDeLaFamaIndexRoute,
+  ApiNewsDocumentsIdRoute: ApiNewsDocumentsIdRoute,
   ApiOgPremiosMvpDotsvgRoute: ApiOgPremiosMvpDotsvgRoute,
   ApiPublicCspReportRoute: ApiPublicCspReportRoute,
   EnEventsSlugRoute: EnEventsSlugRoute,
