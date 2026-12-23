@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Globe2, Newspaper, Mic, Plus, Pencil, Send, Check, ExternalLink } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { ImageUploadField } from "@/components/admin/ImageUploadField";
 import { GalleryUploadField } from "@/components/admin/GalleryUploadField";
 import { NewsVideoUploadField } from "@/components/admin/NewsVideoUploadField";
+import { NewsDocumentsEditor, type DocumentsEditorHandle } from "@/components/admin/NewsDocumentsEditor";
 import type { Territory } from "@/lib/territory/territories";
 
 type Status = "draft" | "pending" | "published" | "rejected" | "archived";
@@ -326,6 +327,8 @@ function TerritoryEditor({
   const [seoTitle, setSeoTitle] = useState(row?.seo_title ?? "");
   const [metaDesc, setMetaDesc] = useState(row?.meta_description ?? "");
   const [saving, setSaving] = useState(false);
+  const [newsId, setNewsId] = useState(row?.id ?? null);
+  const documentsRef = useRef<DocumentsEditorHandle>(null);
 
   useEffect(() => {
     if (!row && title && !slug) setSlug(slugify(title));
@@ -356,9 +359,15 @@ function TerritoryEditor({
         country_code: territory.code,
         author: user?.email ?? `RollerZone ${territory.name}`,
       };
-      ({ error } = row
-        ? await supabase.from("news").update(payload).eq("id", row.id)
-        : await supabase.from("news").insert({ ...payload, created_by: user?.id ?? null }));
+      const result = newsId
+        ? await supabase.from("news").update(payload).eq("id", newsId).select("id").single()
+        : await supabase.from("news").insert({ ...payload, created_by: user?.id ?? null }).select("id").single();
+      error = result.error;
+      if (!error && result.data) {
+        setNewsId(result.data.id);
+        try { await documentsRef.current?.flush(result.data.id); }
+        catch (e) { setSaving(false); toast.error((e as Error).message); return; }
+      }
     } else {
       const payload = {
         title: title.trim(),
@@ -426,6 +435,7 @@ function TerritoryEditor({
           </div>
           <Textarea label="Entradilla" value={excerpt} onChange={setExcerpt} rows={3} />
           <Textarea label="Contenido (un párrafo por línea)" value={content} onChange={setContent} rows={12} />
+          {kind === "news" && <NewsDocumentsEditor ref={documentsRef} newsId={newsId} />}
 
           <div className="border border-border/60 p-3">
             <span className="font-condensed mb-2 block text-[11px] uppercase tracking-widest text-gold">Vídeo</span>

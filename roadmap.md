@@ -52,6 +52,7 @@
 - [x] Bloque Heyzine (iframe) en editor de noticias
 
 ## Documentos PDF de noticias
-- [ ] Almacenamiento privado y permisos equivalentes a noticias
-- [ ] Editor general y territorial, visor y descargas ES/EN
-- [ ] Pruebas de validación, seguridad y visualización; informe sin publicación
+- [x] Almacenamiento privado existente verificado: 50 MB, solo PDF, lectura ligada a noticias y operaciones protegidas; sin cambiar permisos
+- [x] Conectar el editor general y territorial y las noticias ES/EN a los adjuntos existentes; opción «Documentos adjuntos (PDF)» bajo el artículo
+- [x] 4 pruebas de validación y 6 comprobaciones de pantalla con PDF simulados: selección múltiple/títulos/eliminación pendiente, visor/páginas/zoom/descarga/cierre ES/EN a 1280/390; build OK, entrega anónima inexistente 404; sin publicación
+- [ ] Subida, sustitución y eliminación reales de PDF guardados en Admin (espera prueba del usuario: no acceder a su cuenta); publicación solo tras autorización

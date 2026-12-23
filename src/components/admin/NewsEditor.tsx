@@ -8,6 +8,7 @@ import { ImageUploadField } from "@/components/admin/ImageUploadField";
 import { EntityRelationsField, loadRelations, saveRelations } from "@/components/admin/EntityRelationsField";
 import { ContentBlocksEditor } from "@/components/admin/ContentBlocksEditor";
 import { TranslationPanel } from "@/components/admin/TranslationPanel";
+import { NewsDocumentsEditor, type DocumentsEditorHandle } from "@/components/admin/NewsDocumentsEditor";
 import { NewsContentBlocks } from "@/components/site/NewsContentBlocks";
 import {
   cleanBlocks,
@@ -168,6 +169,7 @@ export function NewsEditor({
   const loaded = useRef(!item);
   const hadCountryRow = useRef(false);
   const savingRef = useRef(false);
+  const documentsRef = useRef<DocumentsEditorHandle>(null);
 
   const autoMinutes = useMemo(() => estimateReadMinutes(blocks), [blocks]);
   const readMinutes = typeof manualMinutes === "number" ? manualMinutes : autoMinutes;
@@ -308,6 +310,7 @@ export function NewsEditor({
           const { error } = await supabase.from("news_visibility").insert(row);
           if (error && !opts.silent) toast.error(`Visibilidad no guardada: ${error.message}`);
         }
+        if (!opts.silent) await documentsRef.current?.flush(id);
         setStatus(targetStatus);
         setSaveState("saved");
         setSavedAt(new Date());
@@ -476,6 +479,7 @@ export function NewsEditor({
             </div>
             <ContentBlocksEditor value={blocks} onChange={setBlocks} nameHint={slug || title} title={title} />
           </section>
+          <NewsDocumentsEditor ref={documentsRef} newsId={newsId} onDirty={() => setSaveState("dirty")} />
         </main>
 
         {/* Barra lateral */}

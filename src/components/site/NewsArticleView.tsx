@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { getVisitorHash } from "@/lib/visitor";
 import { toast } from "sonner";
 import { RelatedContent } from "@/components/site/RelatedContent";
+import { NewsDocuments } from "@/components/site/NewsDocuments";
 import { AdBannerSmall } from "@/components/site/AdBannerSmall";
 import { CroppedImage } from "@/components/site/CroppedImage";
 import { Lightbox } from "@/components/site/Lightbox";
@@ -313,6 +314,7 @@ export function NewsArticleView({ article, locale, overrides, backTo }: Props) {
         />
       )}
 
+      <NewsDocuments newsId={article.id} locale={locale} />
       <RelatedContent countryCode={article.country_code} excludeId={article.id} />
 
       {/* Banner publicidad in-article */}

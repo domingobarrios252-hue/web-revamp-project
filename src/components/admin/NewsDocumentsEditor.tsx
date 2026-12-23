@@ -22,10 +22,10 @@ export const NewsDocumentsEditor = forwardRef<DocumentsEditorHandle, { newsId: s
     } catch (error) { await cancel({ data: { fileId: prepared.id } }).catch(() => {}); throw error; }
   }
   async function flush(id: string) {
-    if (busy.current) throw new Error('Espera a que termine la subida de PDF.'); if (loadError) throw new Error('Recarga los adjuntos antes de guardar.'); busy.current = true; setProgress(0);
+    if (busy.current) throw new Error('Espera a que termine la subida de PDF.'); if (loadError) throw new Error('Recarga los adjuntos antes de guardar.'); if (!documents.length && !pending.length) return; busy.current = true; setProgress(0);
     try {
       for (const document of documents) await change({ data: { newsId: id, documentId: document.id, action: 'save', title: document.title, description: document.description, order: document.sort_order } });
-      for (const document of pending) { const documentId = await upload(id, document.file, document.title); if (documentId && document.description) await change({ data: { newsId: id, documentId, action: 'save', title: document.title, description: document.description, order: documents.length + pending.indexOf(document) } }); setPending((current) => current.filter((p) => p.key !== document.key)); }
+      for (const document of pending) { const documentId = await upload(id, document.file, document.title); if (documentId) await change({ data: { newsId: id, documentId, action: 'save', title: document.title, description: document.description, order: documents.length + pending.indexOf(document) } }); setPending((current) => current.filter((p) => p.key !== document.key)); }
       await reload(id);
     } finally { busy.current = false; setProgress(null); }
   }
